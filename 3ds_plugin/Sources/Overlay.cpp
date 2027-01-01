@@ -1264,7 +1264,7 @@ static bool DrawTop(const Screen &s, u64 now) {
     // menú Y (arriba) o menú X (abajo, con un marco arriba): amigos sí, chat y paneles no (taparían el menú)
     bool menuY = me.valid && (me.shortcutMenu || me.fieldMenu);
     if (!locked && me.valid && Game::ReadCamera(cam)) drew |= DrawAvatars(s, me, cam, now);
-    if (!locked && !menuY && me.valid) drew |= DrawBattleWatch(s, me, now);
+    // DrawBattleWatch desativado para evitar redução da resolução pelo overlay.
     // HUD automático: solo unos segundos cuando algo cambia. Cada píxel que el plugin escribe hace que
     // Azahar muestre ese cuadro a resolución nativa; sin escrituras el juego se ve a la resolución alta.
     {
