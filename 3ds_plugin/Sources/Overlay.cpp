@@ -1000,10 +1000,12 @@ static bool DrawAvatars(const Screen &s, const Game::LocalState &me, const Game:
             float mm = fmaxf(fabsf(dx) / 180.f, fabsf(dy) / 100.f);
             if (!(mm > 1e-6f)) continue;
             int ex = (int)(200 + dx / mm), ey = (int)(120 + dy / mm);
-            char tag[40];
-            snprintf(tag, sizeof(tag), "%s %dm", name, (int)(dist / 18.f + 0.5f));
-            NamePill(s, tag, Clampi(ex, 30, 370), Clampi(ey - 6, 26, 222), c);
-            drew = true;
+            if (Cfg::showNames) {
+    char tag[40];
+    snprintf(tag, sizeof(tag), "%s %dm", name, (int)(dist / 18.f + 0.5f));
+    NamePill(s, tag, Clampi(ex, 30, 370), Clampi(ey - 6, 26, 222), c);
+    drew = true;
+}
         }
     }
     // mi propia burbuja (lo que acabo de decir)
