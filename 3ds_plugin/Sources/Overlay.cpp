@@ -796,7 +796,7 @@ static bool DrawAvatars(const Screen &s, const Game::LocalState &me, const Game:
         const MMO::RemoteView &v = s_views[i];
         if (!v.valid) { s_av[i].init = false; continue; }
         s_ov.views++;
-        if (v.flags & (MMO_FLAG_TRANSITION | MMO_FLAG_HIDDEN)) continue;
+        if (v.flags & (MMO_FLAG_TRANSITION | MMO_FLAG_HIDDEN | MMO_FLAG_IN_BATTLE)) continue;
         if (!TownMap::SameSpace(v.zone, me.zone)) continue;
         s_ov.same++;
         float sx, sy, w;
